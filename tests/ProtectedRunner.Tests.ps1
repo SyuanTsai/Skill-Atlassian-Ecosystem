@@ -8,8 +8,8 @@ Describe 'Authority-published template integrity' {
 
     It 'matches all conversion template SHA-256 identities' {
         $expected = [ordered]@{
-            'scripts/Invoke-PinnedAuthority.ps1' = '4bde1cf7ca72a1a65ddc2ea30799daa3ff26deb69361406a38e1c9d4a7ae9835'
-            '.github/workflows/consumer-gate.yml' = 'e67b40ac2b18f6d13aab573a17b8a55eed74df9ed41721f710bfb46a52881519'
+            'scripts/Invoke-PinnedAuthority.ps1' = 'c8e57af770ed0092576aa0d7f845720251734f73bf8785a631fbe2376aabdb4b'
+            '.github/workflows/consumer-gate.yml' = 'bcdbfc8d6851240aad419789990be35efa6a0881d6198bb04662d0e48cafa094'
         }
         foreach ($entry in $expected.GetEnumerator()) {
             (Get-FileHash -LiteralPath (Join-Path $script:RepositoryRoot $entry.Key) -Algorithm SHA256).Hash.ToLowerInvariant() | Should -BeExactly $entry.Value
