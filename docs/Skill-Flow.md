@@ -33,6 +33,18 @@ flowchart TD
   C -->|缺設定| H
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定位|網址、單號或JQL|比對站台|目標站台|
+|連線|web-capability-contract.json|核對可用方式|存取狀態|
+|查詢|單號或JQL|讀取議題|查詢結果|
+|異動|欄位、授權|寫入並核對|更新結果|
+
+</details>
+
 ## configure-jira-api-access
 
 [skills/configure-jira-api-access/SKILL.md](../skills/configure-jira-api-access/SKILL.md)
@@ -56,6 +68,18 @@ flowchart TD
   F -->|已授權| G
   F -->|未授權| X
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定位|Jira操作、站台|選擇連線方式|存取路徑|
+|盤點|configuration.md|Test-JiraApiAccess.ps1|遮罩清單|
+|需修復|shared-workflow.md|依授權執行Configure-JiraApiAccess.ps1|設定結果|
+|驗證|端點、授權|獲准後唯讀測試|可用範圍|
+
+</details>
 
 ## review-bitbucket-pull-request
 
@@ -81,6 +105,17 @@ flowchart TD
   G --> B
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定位|PR、討論串|核對雙方commit|審查基準|
+|審查|差異、相依契約|比對歷次發現|問題編號與證據|
+|授權修復|review-actions.md|修正、測試、複審|處理狀態|
+
+</details>
+
 ## configure-bitbucket-api-access
 
 [skills/configure-bitbucket-api-access/SKILL.md](../skills/configure-bitbucket-api-access/SKILL.md)
@@ -105,6 +140,18 @@ flowchart TD
   E -->|是| G
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定位|Bitbucket操作、站台|選擇連線方式|存取路徑|
+|盤點|configuration.md|Test-BitbucketApiAccess.ps1|遮罩清單|
+|需修復|shared-workflow.md|依授權執行Configure-BitbucketApiAccess.ps1|設定結果|
+|驗證|端點、授權|獲准後唯讀測試|可用範圍|
+
+</details>
+
 ## manage-confluence-docs-as-code
 
 [skills/manage-confluence-docs-as-code/SKILL.md](../skills/manage-confluence-docs-as-code/SKILL.md)
@@ -128,6 +175,18 @@ flowchart TD
   E -->|核准本次差異| F
 ```
 
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|匯入|import-review.md|Pull-ConfluenceDocs.ps1|來源快照|
+|對應|confluence-mapping.schema.json|綁定頁面與版本|對應檔|
+|預演|文件、對應檔|Test後預演Push|差異清單|
+|發布|核准差異|Push-ConfluenceDocs.ps1|遠端版本|
+
+</details>
+
 ## configure-confluence-api-access
 
 [skills/configure-confluence-api-access/SKILL.md](../skills/configure-confluence-api-access/SKILL.md)
@@ -149,6 +208,18 @@ flowchart TD
   E -->|是| F
   E -->|否| X
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|定位|Confluence操作、站台|選擇連線方式|存取路徑|
+|盤點|configuration.md|Test-ConfluenceApiAccess.ps1|遮罩清單|
+|需修復|shared-workflow.md|依授權執行Configure-ConfluenceApiAccess.ps1|設定結果|
+|驗證|端點、授權|獲准後唯讀測試|可用範圍|
+
+</details>
 
 ## publish-requirements-to-confluence
 
@@ -177,3 +248,14 @@ flowchart TD
   G -->|已授權| H
   G -->|未授權| I
 ```
+
+<details>
+<summary>階段速查｜讀取、執行、產出</summary>
+
+|階段|讀取|執行|產出|
+|---|---|---|---|
+|整理|requirements-structure.md|分類需求與假設|內容預覽|
+|定位|站台、空間、父頁|比對同名頁與版本|新增／更新／衝突|
+|發布|confluence-cloud-api.md|核准後寫入並讀回|頁面連結與版本|
+
+</details>
